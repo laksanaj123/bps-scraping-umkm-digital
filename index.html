@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="id" class="h-full">
+
+<head>
+  <script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard SE2026 Tokopedia Sanggau</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: '#F79039',
+            cream: '#FFFBEE',
+            dark: '#231F20',
+            yellow: '#FEBD26',
+            gold: '#D4A017'
+          },
+          fontFamily: { jakarta: ['Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    .tab-active {
+      background: orange;
+      color: white;
+    }
+
+    .tab-inactive {
+      background: white;
+      color: cream;
+    }
+
+    .card-stat {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-stat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 3px;
+    }
+  </style>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full font-jakarta bg-[#FFFFFF] overflow-auto">
+  <div class="w-full min-h-full flex flex-col">
+    <header class="text-orange px-6 py-5" style="background: linear-gradient(
+    to right,
+    #F79039 0%,
+    #FEBD26 30%,
+    #FFFFFF 75%
+  );">
+      <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 id="main-title" class="text-xl md:text-2xl font-bold tracking-tight text-cream">Dashboard Potensi
+            Usaha Digital</h1>
+          <p class="text-cream text-sm mt-1">
+            Sensus Ekonomi 2026 — Kabupaten Sanggau, Kalimantan Barat
+          </p>
+        </div>
+        <!-- <div class="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-2"><i data-lucide="database" class="w-4 h-4"></i> <span class="text-sm">: TokopediSumbera</span>
+     </div> -->
+        <div class="flex items-center gap-5">
+
+          <img src="https://sanggau.go.id/storage/uploads/202604/logo-pemda-sanggau-1775734180-k9dFAg.png"
+            alt="Pemda Sanggau" class="h-12 md:h-14 object-contain transition-transform duration-300 hover:scale-105">
+
+          <div class="w-px h-10 bg-white/30"></div>
+
+          <img src="https://www.inovasi1101.com/assets/img/logo-bps.png" alt="BPS"
+            class="h-12 md:h-14 object-contain transition-transform duration-300 hover:scale-105">
+
+          <div class="w-px h-10 bg-white/30"></div>
+
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSir-HVnxkkICkyPFOheVNlFQ_Iie3DByq3qA&s"
+            alt="SE2026" class="h-12 md:h-14 object-contain transition-transform duration-300 hover:scale-105">
+
+        </div>
+      </div>
+    </header><!-- Navigation Tabs -->
+    <nav class="bg-white border-b px-6 py-3 sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto flex gap-2 flex-wrap">
+        <button onclick="switchTab('ringkasan')" id="tab-ringkasan"
+          class="tab-active px-4 py-2 rounded-lg text-sm font-medium transition-all">Home</button>
+        <button onclick="switchTab('latarbelakang')" id="tab-latarbelakang"
+          class="tab-inactive px-4 py-2 rounded-lg text-sm font-medium transition-all">
+          Latar Belakang
+        </button>
+        <button onclick="switchTab('metodologi')" id="tab-metodologi"
+          class="tab-inactive px-4 py-2 rounded-lg text-sm font-medium transition-all">
+          Metodologi
+        </button>
+        <button onclick="switchTab('toko')" id="tab-toko"
+          class="tab-inactive px-4 py-2 rounded-lg text-sm font-medium transition-all">Analisis Toko</button>
+        <button onclick="switchTab('produk')" id="tab-produk"
+          class="tab-inactive px-4 py-2 rounded-lg text-sm font-medium transition-all">Analisis Produk</button>
+        <button onclick="switchTab('kategori')" id="tab-kategori"
+          class="tab-inactive px-4 py-2 rounded-lg text-sm font-medium transition-all">Analisis Kategori</button>
+      </div>
+    </nav><!-- Main Content -->
+    <main class="flex-1 px-4 md:px-6 py-6 max-w-7xl mx-auto w-full"><!-- RINGKASAN TAB -->
+      <section id="section-ringkasan" class="fade-in"><!-- Stats Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Total Produk
+            </div>
+            <div class="text-2xl font-bold text-dark mt-1">
+              2.002
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Total Toko
+            </div>
+            <div class="text-2xl font-bold text-dark mt-1">
+              272
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Kategori
+            </div>
+            <div class="text-2xl font-bold text-dark mt-1">
+              20
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Rata-rata Harga
+            </div>
+            <div class="text-xl font-bold text-orange mt-1">
+              Rp 306rb
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Median Harga
+            </div>
+            <div class="text-xl font-bold text-yellow mt-1">
+              Rp 80rb
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Harga Tertinggi
+            </div>
+            <div class="text-xl font-bold text-emerald-600 mt-1">
+              Rp 23.5jt
+            </div>
+          </div>
+          <div class="card-stat bg-white rounded-xl p-4 border border-slate-100 shadow-lg">
+            <div class="text-xs text-dark font-medium  tracking-wide">
+              Harga Terendah
+            </div>
+            <div class="text-xl font-bold text-gold mt-1">
+              Rp1.500
+            </div>
+          </div>
+        </div><!-- Charts Row -->
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Top 10 Kategori Produk</h2>
+            <canvas id="chart-kategori-bar"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Distribusi Harga Produk</h2>
+            <canvas id="chart-harga-dist"></canvas>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Top 10 Toko (Jumlah Produk)</h2>
+            <canvas id="chart-toko-top"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Rata-rata Harga per Kategori</h2>
+            <canvas id="chart-avg-kategori"></canvas>
+          </div>
+        </div>
+      </section><!-- TOKO TAB -->
+      <section id="section-toko" class="hidden fade-in">
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Jumlah Produk per Toko (Top 10)</h2>
+            <canvas id="chart-toko-produk"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Rata-rata Harga per Toko (Top 10)</h2>
+            <canvas id="chart-toko-avg"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg mb-6">
+          <h2 class="font-semibold text-dark mb-3">Distribusi Harga Produk per Toko (Box Plot Simulasi)</h2>
+          <canvas id="chart-toko-dist"></canvas>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+          <h2 class="font-semibold text-dark mb-4">Detail Toko</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="text-left px-3 py-2 font-medium text-dark">No</th>
+                  <th class="text-left px-3 py-2 font-medium text-dark">Nama Toko</th>
+                  <th class="text-right px-3 py-2 font-medium text-dark">Jumlah Produk</th>
+                  <th class="text-right px-3 py-2 font-medium text-dark">Rata-rata Harga</th>
+                  <th class="text-left px-3 py-2 font-medium text-dark">Kategori Utama</th>
+                </tr>
+              </thead>
+              <tbody id="toko-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="section-latarbelakang" class="hidden fade-in">
+        <div class="bg-white rounded-xl p-6 border border-slate-100">
+
+          <div class="grid lg:grid-cols-2 gap-8 items-center">
+
+            <!-- KOLOM KIRI: IMAGE -->
+            <div class="flex justify-center">
+              <img src="https://sensus.bps.go.id/se2026/assets/img/sofa.webp" alt="Maskot Sensus Ekonomi 2026"
+                class="w-full max-w-md object-contain drop-shadow-xl hover:scale-105 transition duration-300">
+            </div>
+
+            <!-- KOLOM KANAN: TEXT -->
+            <div>
+
+              <h2 class="text-xl font-bold text-orange mb-6">
+                Latar Belakang
+              </h2>
+
+              <div class="space-y-4 text-dark leading-relaxed text-justify">
+
+                <p>
+                  Sensus Ekonomi 2026 (SE2026) merupakan kegiatan pendataan seluruh usaha
+                  nonpertanian di Indonesia yang diselenggarakan oleh Badan Pusat Statistik.
+                  Seiring berkembangnya ekonomi digital, semakin banyak pelaku usaha yang
+                  memanfaatkan platform daring (online marketplace) untuk memasarkan produk
+                  dan jasanya. Oleh karena itu, identifikasi keberadaan usaha digital menjadi
+                  salah satu aspek penting dalam mendukung pelaksanaan SE2026.
+                </p>
+
+                <p>
+                  Sebagai bagian dari upaya tersebut, dilakukan pengumpulan data produk dan
+                  toko pada platform Tokopedia yang berlokasi di Kabupaten Sanggau,
+                  Kalimantan Barat. Data yang diperoleh digunakan untuk menggambarkan
+                  karakteristik aktivitas usaha digital, seperti jenis produk yang
+                  diperdagangkan, kategori usaha, sebaran toko, dan pola aktivitas
+                  marketplace di wilayah tersebut.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+      <section id="section-metodologi" class="hidden fade-in">
+        <div class="overflow-x-auto">
+
+          <div class="min-w-[1000px] flex items-center justify-between gap-4">
+
+            <!-- STEP 1 -->
+            <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold text-slate-400 mb-2">
+                Tahap 1
+              </div>
+
+              <h2 class="font-semibold text-slate-800 mb-2">
+                Data Source
+              </h2>
+
+              <p class="text-sm text-dark">
+                Tokopedia sebagai sumber data utama, dengan fokus yang berlokasi di Kabupaten Sanggau.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1 text-xs">
+                <span class="bg-slate-200 px-2 py-1 rounded">
+                  Kategori
+                </span>
+                <span class="bg-slate-200 px-2 py-1 rounded">
+                  Subkategori
+                </span>
+                <span class="bg-slate-200 px-2 py-1 rounded">
+                  Sub-subkategori
+                </span>
+              </div>
+            </div>
+
+            <div class="text-2xl text-slate-300">→</div>
+
+            <!-- STEP 2 -->
+            <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold text-slate-400 mb-2">
+                Tahap 2
+              </div>
+
+              <h2 class="font-semibold text-slate-800 mb-2">
+                Data Collection
+              </h2>
+
+              <p class="text-sm text-dark">
+                <i>Web scraping</i> menggunakan Python untuk mengumpulkan data produk dan toko.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1 text-xs">
+                <span class="bg-slate-200 px-2 py-1 rounded">Produk</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Nama Toko</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Harga Produk</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">URL</span>
+              </div>
+            </div>
+
+            <div class="text-2xl text-slate-300">→</div>
+
+            <!-- STEP 3 -->
+            <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold text-slate-400 mb-2">
+                Tahap 3
+              </div>
+
+              <h2 class="font-semibold text-slate-800 mb-2">
+                Data Processing
+              </h2>
+
+              <p class="text-sm text-dark">
+                Pembersihan data, standarisasi atribut, deduplikasi, dan pembentukan hierarki kategori.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1 text-xs">
+                <span class="bg-slate-200 px-2 py-1 rounded">Cleaning</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Validation</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Deduplication</span>
+              </div>
+            </div>
+
+            <div class="text-2xl text-slate-300">→</div>
+
+            <!-- STEP 4 -->
+            <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold text-slate-400 mb-2">
+                Tahap 4
+              </div>
+
+              <h2 class="font-semibold text-slate-800 mb-2">
+                Analytics Dashboard
+              </h2>
+
+              <p class="text-sm text-dark">
+                Penyajian statistik dan visualisasi dashboard untuk mendukung SE2026.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1 text-xs">
+                <span class="bg-slate-200 px-2 py-1 rounded">Bar Plot</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Pie Chart</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Spider Plot</span>
+                <span class="bg-slate-200 px-2 py-1 rounded">Treemap Chart</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TECH STACK -->
+        <div class="mt-8 bg-cream border border-orange/20 rounded-xl p-6 shadow-sm">
+
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-5 h-5 text-orange"></i>
+              <div class="font-bold text-dark">
+                Technology Stack
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5 text-sm">
+
+            <!-- DATA COLLECTION -->
+            <div class="bg-white rounded-xl p-4 border border-orange/10 shadow-sm">
+
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="database" class="w-4 h-4 text-orange"></i>
+                <span class="font-semibold text-dark">
+                  Data Collection
+                </span>
+              </div>
+
+              <div class="flex gap-4 mb-3">
+
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"
+                  class="w-10 h-10">
+
+                <img src="https://playwright.dev/img/playwright-logo.svg" alt="Playwright" class="w-10 h-10">
+              </div>
+            </div>
+
+            <!-- DATA PROCESSING -->
+            <div class="bg-white rounded-xl p-4 border border-yellow/20 shadow-sm">
+
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="settings-2" class="w-4 h-4 text-gold"></i>
+                <span class="font-semibold text-dark">
+                  Data Processing
+                </span>
+              </div>
+
+              <div class="flex gap-4 mb-3">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"
+                  class="w-10 h-10">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/6133/6133884.png" alt="CSV" class="w-10 h-10">
+              </div>
+            </div>
+
+            <!-- VISUALIZATION -->
+            <div class="bg-white rounded-xl p-4 border border-orange/10 shadow-sm">
+
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-orange"></i>
+                <span class="font-semibold text-dark">
+                  Visualization
+                </span>
+              </div>
+
+              <div class="flex gap-4 mb-3 flex-wrap">
+
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
+                  class="w-10 h-10">
+
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                  alt="JavaScript" class="w-10 h-10">
+
+                <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind"
+                  class="w-10 h-10">
+
+                <img src="https://www.chartjs.org/img/chartjs-logo.svg" alt="ChartJS" class="w-10 h-10">
+              </div>
+
+      </section>
+      <!-- PRODUK TAB -->
+      <section id="section-produk" class="hidden fade-in">
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Distribusi Harga Seluruh Produk</h2>
+            <canvas id="chart-produk-hist"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Top Subkategori Produk</h2>
+            <canvas id="chart-subkat"></canvas>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Produk Harga Tertinggi</h2>
+            <div id="produk-termahal" class="space-y-2"></div>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Produk Harga Terendah</h2>
+            <div id="produk-termurah" class="space-y-2"></div>
+          </div>
+        </div>
+      </section><!-- KATEGORI TAB -->
+      <section id="section-kategori" class="hidden fade-in">
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Jumlah Produk per Kategori</h2>
+            <canvas id="chart-kat-count"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Treemap Kategori Produk</h2>
+            <div id="treemap-container" class="grid grid-cols-4 gap-1 h-64"></div>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Jumlah Produk per Subkategori</h2>
+            <canvas id="chart-subkat-count"></canvas>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+            <h2 class="font-semibold text-dark mb-3">Distribusi Harga per Kategori</h2>
+            <canvas id="chart-kat-price"></canvas>
+          </div>
+        </div><!-- Sunburst simulation -->
+        <div class="bg-white rounded-xl p-5 border border-slate-100 shadow-lg">
+          <h2 class="font-semibold text-dark mb-3">Hierarki Kategori → Subkategori → Sub-subkategori</h2>
+          <canvas id="chart-sunburst"></canvas>
+        </div>
+      </section>
+
+    </main><!-- Footer -->
+    <footer class="bg-white border-t px-6 py-4 text-center text-xs text-dark">
+      Badan Pusat Statistik — Sensus Ekonomi 2026 | Data UMKM Digital Kabupaten Sanggau
+    </footer>
+  </div>
+  <script>
+    // Sample data
+    const kategoriData = [
+      { nama: 'Buku', count: 580, avgPrice: 289385 },
+      { nama: 'Dapur', count: 335, avgPrice: 278967 },
+      { nama: 'Fashion Pria', count: 181, avgPrice: 219403 },
+      { nama: 'Fashion Muslim', count: 127, avgPrice: 286682 },
+      { nama: 'Olahraga', count: 121, avgPrice: 598268 },
+      { nama: 'Otomotif', count: 114, avgPrice: 653268 },
+      { nama: 'Kecantikan', count: 107, avgPrice: 122284 },
+      { nama: 'Elektronik', count: 102, avgPrice: 324755 },
+      { nama: 'Fashion Wanita', count: 95, avgPrice: 146129 },
+      { nama: 'Perawatan Tubuh', count: 55, avgPrice: 48353 },
+      // { nama: 'Makanan & Minuman', count: 198, avgPrice: 45000 },
+      // { nama: 'Fashion', count: 176, avgPrice: 125000 },
+      // { nama: 'Elektronik', count: 142, avgPrice: 850000 },
+      // { nama: 'Pertanian', count: 128, avgPrice: 75000 },
+      // { nama: 'Rumah Tangga', count: 115, avgPrice: 195000 },
+      // { nama: 'Kesehatan', count: 98, avgPrice: 65000 },
+      // { nama: 'Otomotif', count: 87, avgPrice: 320000 },
+      // { nama: 'Peralatan', count: 76, avgPrice: 245000 },
+      // { nama: 'Buku & Alat Tulis', count: 65, avgPrice: 55000 },
+      // { nama: 'Olahraga', count: 52, avgPrice: 180000 },
+      // { nama: 'Mainan & Hobi', count: 45, avgPrice: 95000 },
+      // { nama: 'Perlengkapan Bayi', count: 35, avgPrice: 110000 },
+      // { nama: 'Komputer', count: 18, avgPrice: 1200000 },
+      // { nama: 'Kamera', count: 12, avgPrice: 2500000 }
+    ];
+
+    const tokoData = [
+      { nama: 'Kita Mart Meliau', produk: 320, avgPrice: 34342, kategori: 'Buku' },
+      { nama: 'Kim Stefani Sparepart', produk: 265, avgPrice: 773815, kategori: 'Otomotif' },
+      { nama: 'Jimshoneyoffc.sanggau', produk: 185, avgPrice: 135859, kategori: 'Fashion Pria' },
+      { nama: 'Randi Fishing Tackle_new', produk: 161, avgPrice: 165050, kategori: 'Buku' },
+      { nama: 'Toms Book', produk: 89, avgPrice: 99663, kategori: 'Buku' },
+      { nama: 'Lionibeauty', produk: 43, avgPrice: 158814, kategori: 'Buku' },
+      { nama: 'Mardatila Collection', produk: 33, avgPrice: 82576, kategori: 'Buku' },
+      { nama: 'Radiant Motor', produk: 32, avgPrice: 152919, kategori: 'Olahraga' },
+      { nama: 'Hannania26', produk: 30, avgPrice: 23633, kategori: 'Buku' },
+      { nama: 'Athenas', produk: 29, avgPrice: 95897, kategori: 'Buku' },
+      // { nama: 'Toko Berkah Sanggau', produk: 67, avgPrice: 125000, kategori: 'Fashion' },
+      // { nama: 'Agro Mandiri', produk: 54, avgPrice: 82000, kategori: 'Pertanian' },
+      // { nama: 'Digital Store KalBar', produk: 48, avgPrice: 950000, kategori: 'Elektronik' },
+      // { nama: 'Sembako Jaya', produk: 45, avgPrice: 35000, kategori: 'Makanan & Minuman' },
+      // { nama: 'Fashion Corner SGU', produk: 42, avgPrice: 185000, kategori: 'Fashion' },
+      // { nama: 'Healthy Living', produk: 38, avgPrice: 72000, kategori: 'Kesehatan' },
+      // { nama: 'Perabot Sanggau', produk: 35, avgPrice: 450000, kategori: 'Rumah Tangga' },
+      // { nama: 'Motor Parts SGU', produk: 32, avgPrice: 275000, kategori: 'Otomotif' },
+      // { nama: 'Baby & Kids Shop', produk: 28, avgPrice: 145000, kategori: 'Perlengkapan Bayi' },
+      // { nama: 'Toko Buku Pintar', produk: 25, avgPrice: 48000, kategori: 'Buku & Alat Tulis' }
+    ];
+
+    const subkategoriData = [
+      { nama: 'Pupuk & Pestisida', count: 65 },
+      { nama: 'Snack & Cemilan', count: 58 },
+      { nama: 'Pakaian Wanita', count: 52 },
+      { nama: 'Aksesoris HP', count: 48 },
+      { nama: 'Minuman Kemasan', count: 44 },
+      { nama: 'Pakaian Pria', count: 40 },
+      { nama: 'Peralatan Masak', count: 38 },
+      { nama: 'Suplemen', count: 35 },
+      { nama: 'Suku Cadang Motor', count: 32 },
+      { nama: 'Bibit Tanaman', count: 30 }
+    ];
+
+    const produkTermahal = [
+      { nama: 'Laptop ASUS VivoBook 15', harga: 12500000, toko: 'Digital Store KalBar' },
+      { nama: 'Samsung Galaxy A54', harga: 4850000, toko: 'Digital Store KalBar' },
+      { nama: 'Mesin Cuci Sharp 8kg', harga: 3200000, toko: 'Perabot Sanggau' },
+      { nama: 'DSLR Canon EOS 3000D', harga: 2800000, toko: 'Digital Store KalBar' },
+      { nama: 'AC Daikin 1PK', harga: 2500000, toko: 'Perabot Sanggau' }
+    ];
+
+    const produkTermurah = [
+      { nama: 'Kerupuk Ikan 50g', harga: 5000, toko: 'Sembako Jaya' },
+      { nama: 'Pensil 2B Faber Castell', harga: 6000, toko: 'Toko Buku Pintar' },
+      { nama: 'Masker Kain 1pcs', harga: 7500, toko: 'Healthy Living' },
+      { nama: 'Bibit Cabai Rawit', harga: 8000, toko: 'Agro Mandiri' },
+      { nama: 'Tali Rafia 100m', harga: 9000, toko: 'Agro Mandiri' }
+    ];
+
+    const colors = ['#1e3a5f', '#2d5a87', '#3b7ab5', '#5a9fd4', '#7eb8e2', '#a3d1ef', '#c8e4f7', '#0f766e', '#059669', '#10b981', '#34d399', '#6ee7b7', '#f59e0b', '#ef4444'];
+
+    // Tab switching
+    function switchTab(tab) {
+      document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+      document.querySelectorAll('[id^="tab-"]').forEach(t => { t.className = t.className.replace('tab-active', 'tab-inactive'); });
+      document.getElementById('section-' + tab).classList.remove('hidden');
+      document.getElementById('tab-' + tab).className = document.getElementById('tab-' + tab).className.replace('tab-inactive', 'tab-active');
+
+      // Render charts on tab switch
+      setTimeout(() => renderCharts(tab), 50);
+    }
+
+    const chartInstances = {};
+    function getOrCreate(id, config) {
+      if (chartInstances[id]) chartInstances[id].destroy();
+      chartInstances[id] = new Chart(document.getElementById(id), config);
+    }
+
+    //     function renderCharts(tab) {
+    //       if (tab === 'ringkasan' || tab === undefined) {
+    // getOrCreate('chart-kategori-bar',{type:'bar',data:{labels:kategoriData.map(k=>k.nama),datasets:[{label:'Jumlah Produk',data:kategoriData.map(k=>k.count),backgroundColor:kategoriData.map((_,i)=>{const s=[15,118,110],e=[110,231,183];const t=i/Math.max(kategoriData.length-1,1);return`rgb(${Math.round(s[0]+(e[0]-s[0])*t)},${Math.round(s[1]+(e[1]-s[1])*t)},${Math.round(s[2]+(e[2]-s[2])*t)})`;}),borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}}}}});
+
+    // getOrCreate('chart-harga-dist',{type:'bar',data:{labels:['<50rb','50-100rb','100-250rb','250-500rb','500rb-1jt','1-5jt','>5jt'],datasets:[{label:'Jumlah Produk',data:[312,285,248,178,124,72,28],backgroundColor:['#c2410c','#ea580c','#f97316','#F79039','#fb923c','#fdba74','#fed7aa'],borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#f1f5f9'}}}}});
+
+    // getOrCreate('chart-toko-top',{type:'bar',data:{labels:tokoData.map(t=>t.nama),datasets:[{label:'Produk',data:tokoData.map(t=>t.produk),backgroundColor:tokoData.map((_,i)=>{const s=[30,64,175],e=[147,197,253];const t=i/Math.max(tokoData.length-1,1);return`rgb(${Math.round(s[0]+(e[0]-s[0])*t)},${Math.round(s[1]+(e[1]-s[1])*t)},${Math.round(s[2]+(e[2]-s[2])*t)})`;}),borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}}}});
+
+    // getOrCreate('chart-avg-kategori',{type:'bar',data:{labels:kategoriData.map(k=>k.nama),datasets:[{label:'Rata-rata Harga (Rp)',data:kategoriData.map(k=>k.avgPrice),backgroundColor:kategoriData.map((_,i)=>{const s=[245,158,11],e=[217,119,6];const t=i/Math.max(kategoriData.length-1,1);return`rgb(${Math.round(s[0]+(e[0]-s[0])*t)},${Math.round(s[1]+(e[1]-s[1])*t)},${Math.round(s[2]+(e[2]-s[2])*t)})`;}),borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>'Rp '+(v/1000)+'rb'}}}}});
+    //       }
+
+    const palette = {
+      blueStart: '#1e3a5f',
+      blueEnd: '#7eb8e2',
+      greenStart: '#0f766e',
+      greenEnd: '#6ee7b7',
+      orangeStart: '#b45309',
+      orangeEnd: '#f59e0b'
+    };
+
+    const grad = (s, e, n) => Array.from({ length: n }, (_, i) => {
+      const t = i / Math.max(n - 1, 1);
+
+      const sr = parseInt(s.slice(1, 3), 16);
+      const sg = parseInt(s.slice(3, 5), 16);
+      const sb = parseInt(s.slice(5, 7), 16);
+
+      const er = parseInt(e.slice(1, 3), 16);
+      const eg = parseInt(e.slice(3, 5), 16);
+      const eb = parseInt(e.slice(5, 7), 16);
+
+      const r = Math.round(sr + (er - sr) * t);
+      const g = Math.round(sg + (eg - sg) * t);
+      const b = Math.round(sb + (eb - sb) * t);
+
+      return `rgb(${r},${g},${b})`;
+    });
+
+    function renderCharts(tab) {
+
+      if (tab === 'ringkasan' || tab === undefined) {
+
+        // 1. KATEGORI (GREEN)
+        getOrCreate('chart-kategori-bar', {
+          type: 'bar',
+          data: {
+            labels: kategoriData.map(k => k.nama),
+            datasets: [{
+              label: 'Jumlah Produk',
+              data: kategoriData.map(k => k.count),
+              backgroundColor: grad(palette.greenStart, palette.orangeEnd, kategoriData.length),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { x: { grid: { display: false } } }
+          }
+        });
+
+        // 2. HARGA (ORANGE)
+        getOrCreate('chart-harga-dist', {
+          type: 'bar',
+          data: {
+            labels: ['<50rb', '50-100rb', '100-250rb', '250-500rb', '500rb-1jt', '1-5jt', '>5jt'],
+            datasets: [{
+              label: 'Jumlah Produk',
+              data: [
+                663,
+                445,
+                518,
+                147,
+                124,
+                89,
+                16,
+              ],
+              backgroundColor: grad(palette.greenStart, palette.orangeEnd, 8),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { grid: { color: '#f1f5f9' } } }
+          }
+        });
+
+        // 3. TOKO (BLUE)
+        getOrCreate('chart-toko-top', {
+          type: 'bar',
+          data: {
+            labels: tokoData.map(t => t.nama),
+            datasets: [{
+              label: 'Produk',
+              data: tokoData.map(t => t.produk),
+              backgroundColor: grad(palette.greenStart, palette.orangeEnd, tokoData.length),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } }
+          }
+        });
+
+        // 4. RATA-RATA HARGA (DARK ORANGE → GOLD)
+        getOrCreate('chart-avg-kategori', {
+          type: 'bar',
+          data: {
+            labels: kategoriData.map(k => k.nama),
+            datasets: [{
+              label: 'Rata-rata Harga (Rp)',
+              data: kategoriData.map(k => k.avgPrice),
+              backgroundColor: grad(palette.greenStart, palette.orangeEnd, kategoriData.length),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: {
+                ticks: {
+                  callback: v => 'Rp ' + (v / 1000) + 'rb'
+                }
+              }
+            }
+          }
+        });
+
+      }
+
+      if (tab === 'toko') {
+        getOrCreate('chart-toko-produk', {
+          type: 'bar',
+          data: { labels: tokoData.map(t => t.nama), datasets: [{ label: 'Jumlah Produk', data: tokoData.map(t => t.produk), backgroundColor: grad(palette.greenStart, palette.orangeEnd, tokoData.length), borderRadius: 4 }] },
+          options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+        });
+        getOrCreate('chart-toko-avg', {
+          type: 'bar',
+          data: { labels: tokoData.map(t => t.nama), datasets: [{ label: 'Rata-rata Harga', data: tokoData.map(t => t.avgPrice), backgroundColor: grad(palette.greenStart, palette.orangeEnd, tokoData.length), borderRadius: 4 }] },
+          options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { callback: v => 'Rp ' + (v / 1000) + 'rb' } } } }
+        });
+        // Simulated range chart
+        getOrCreate('chart-toko-dist', {
+          type: 'bar',
+          data: {
+            labels: tokoData.slice(0, 5).map(t => t.nama), datasets: [
+              { label: 'Min', data: [15000, 12000, 85000, 5000, 45000], backgroundColor: '#7eb8e2', borderRadius: 4 },
+              { label: 'Rata-rata', data: [125000, 82000, 950000, 35000, 185000], backgroundColor: '#2d5a87', borderRadius: 4 },
+              { label: 'Max', data: [450000, 320000, 12500000, 125000, 650000], backgroundColor: '#1e3a5f', borderRadius: 4 }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { callback: v => v >= 1000000 ? (v / 1000000) + 'jt' : (v / 1000) + 'rb' } } } }
+        });
+        // Table
+        const tbody = document.getElementById('toko-table-body');
+        tbody.innerHTML = tokoData.map((t, i) => `<tr class="border-t border-slate-100 hover:bg-slate-50"><td class="px-3 py-2">${i + 1}</td><td class="px-3 py-2 font-medium">${t.nama}</td><td class="px-3 py-2 text-right">${t.produk}</td><td class="px-3 py-2 text-right">Rp ${t.avgPrice.toLocaleString('id-ID')}</td><td class="px-3 py-2"><span class="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded">${t.kategori}</span></td></tr>`).join('');
+      }
+
+      if (tab === 'produk') {
+        getOrCreate('chart-produk-hist', {
+          type: 'bar',
+          data: { labels: ['0-25rb', '25-50rb', '50-100rb', '100-200rb', '200-500rb', '500rb-1jt', '1-3jt', '3-5jt', '>5jt'], datasets: [{ label: 'Frekuensi', data: [156, 198, 245, 215, 185, 128, 72, 32, 16], backgroundColor: grad(palette.greenStart, palette.orangeEnd, 9), borderRadius: 4 }] },
+          options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Jumlah Produk' } } } }
+        });
+        getOrCreate('chart-subkat', {
+          type: 'doughnut',
+          data: { labels: subkategoriData.map(s => s.nama), datasets: [{ data: subkategoriData.map(s => s.count), backgroundColor: grad(palette.greenStart, palette.orangeEnd, subkategoriData.length) }] },
+          options: { responsive: true, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+        });
+        // Produk lists
+        document.getElementById('produk-termahal').innerHTML = produkTermahal.map((p, i) => `<div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg"><div><span class="text-xs text-slate-400 mr-2">#${i + 1}</span><span class="font-medium text-sm">${p.nama}</span><div class="text-xs text-dark mt-0.5">${p.toko}</div></div><div class="font-bold text-sm text-emerald-700">Rp ${p.harga.toLocaleString('id-ID')}</div></div>`).join('');
+        document.getElementById('produk-termurah').innerHTML = produkTermurah.map((p, i) => `<div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg"><div><span class="text-xs text-slate-400 mr-2">#${i + 1}</span><span class="font-medium text-sm">${p.nama}</span><div class="text-xs text-dark mt-0.5">${p.toko}</div></div><div class="font-bold text-sm text-orange-600">Rp ${p.harga.toLocaleString('id-ID')}</div></div>`).join('');
+      }
+
+      if (tab === 'kategori') {
+        getOrCreate('chart-kat-count', {
+          type: 'polarArea',
+          data: { labels: kategoriData.slice(0, 8).map(k => k.nama), datasets: [{ data: kategoriData.slice(0, 8).map(k => k.count), backgroundColor: colors.slice(0, 8).map(c => c + 'cc') }] },
+          options: { responsive: true, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+        });
+        // Treemap
+        const container = document.getElementById('treemap-container');
+        container.innerHTML = kategoriData.slice(0, 12).map((k, i) => {
+          const size = Math.max(k.count / 200 * 100, 40);
+          return `<div class="rounded-lg flex items-center justify-center text-white text-xs font-medium p-2 text-center" style="background:${colors[i]};min-height:${size}px">${k.nama}<br><span class="font-bold">${k.count}</span></div>`;
+        }).join('');
+
+        getOrCreate('chart-subkat-count', {
+          type: 'bar',
+          data: { labels: subkategoriData.map(s => s.nama), datasets: [{ label: 'Produk', data: subkategoriData.map(s => s.count), backgroundColor: '#3b7ab5', borderRadius: 4 }] },
+          options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+        });
+        getOrCreate('chart-kat-price', {
+          type: 'radar',
+          data: { labels: kategoriData.slice(0, 8).map(k => k.nama), datasets: [{ label: 'Rata-rata Harga (rb)', data: kategoriData.slice(0, 8).map(k => k.avgPrice / 1000), backgroundColor: 'rgba(30,58,95,0.2)', borderColor: '#1e3a5f', pointBackgroundColor: '#1e3a5f' }] },
+          options: { responsive: true, scales: { r: { beginAtZero: true } } }
+        });
+        // Sunburst as nested doughnut
+        getOrCreate('chart-sunburst', {
+          type: 'doughnut',
+          data: {
+            labels: [...kategoriData.slice(0, 6).map(k => k.nama), ...subkategoriData.slice(0, 6).map(s => s.nama)], datasets: [
+              { data: kategoriData.slice(0, 6).map(k => k.count), backgroundColor: colors.slice(0, 6), weight: 2 },
+              { data: [...subkategoriData.slice(0, 6).map(s => s.count), ...Array(0).fill(0)], backgroundColor: colors.slice(0, 6).map(c => c + '99'), weight: 1 }
+            ]
+          },
+          options: { responsive: true, cutout: '30%', plugins: { legend: { position: 'right', labels: { font: { size: 10 } } } } }
+        });
+      }
+    }
+
+    // Initial render
+    renderCharts('ringkasan');
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      dashboard_title: 'Dashboard Potensi Usaha Digital',
+      primary_color: '#1e3a5f',
+      surface_color: '#ffffff',
+      text_color: '#334155',
+      accent_color: '#059669',
+      secondary_action_color: '#f59e0b',
+      font_family: 'Plus Jakarta Sans',
+      font_size: 14
+    };
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.dashboard_title || defaultConfig.dashboard_title;
+        document.getElementById('main-title').textContent = title;
+        const font = config.font_family || defaultConfig.font_family;
+        document.body.style.fontFamily = `${font}, sans-serif`;
+        const size = config.font_size || defaultConfig.font_size;
+        document.body.style.fontSize = size + 'px';
+        const pc = config.primary_color || defaultConfig.primary_color;
+        document.querySelector('header').style.background = `linear-gradient(to right, ${pc}, ${pc}dd)`;
+        document.querySelectorAll('.tab-active').forEach(el => el.style.background = pc);
+        const sc = config.surface_color || defaultConfig.surface_color;
+        document.querySelectorAll('.bg-white').forEach(el => el.style.backgroundColor = sc);
+        const tc = config.text_color || defaultConfig.text_color;
+        document.querySelectorAll('h2, td, th').forEach(el => el.style.color = tc);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.primary_color || defaultConfig.primary_color, set: v => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['dashboard_title', config.dashboard_title || defaultConfig.dashboard_title]
+      ])
+    });
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'a09d45bb6e4bfdab',t:'MTc4MTE0NTg1MA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
